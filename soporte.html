@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hornos ILLAPA | Soporte Técnico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo" id="logoLink">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 2 9 6 9 10C9 12.5 10.5 14 12 14C13.5 14 15 12.5 15 10C15 6 12 2 12 2Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <path d="M12 14C9.5 14 7 16 7 19C7 21 9 22 12 22C15 22 17 21 17 19C17 16 14.5 14 12 14Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <rect x="10" y="17" width="4" height="2" fill="#1A3D5C"/>
+                    <circle cx="9" cy="10" r="1" fill="#FFD700"/>
+                    <circle cx="15" cy="10" r="1" fill="#FFD700"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-hornos">HORNOS</span>
+                    <span class="logo-illapa">ILLAPA</span>
+                </div>
+            </a>
+            <button class="menu-btn" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" id="linkInicio">Inicio</a></li>
+                <li><a href="caracteristicas.html" id="linkCaracteristicas">Características</a></li>
+                <li><a href="hornos.html" id="linkEncontrarHorno">Encuentra tu Horno</a></li>
+                <li><a href="soporte.html" id="linkSoporte" class="active">Soporte</a></li>
+                <li><a href="acerca.html" id="linkAcerca">Acerca de</a></li>
+                <li><a href="contacto.html" id="linkContacto">Contacto</a></li>
+                <li class="nav-icons">
+                    <a href="carrito.html" class="icon-btn" id="cartBtn" aria-label="Carrito de compras">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M6 19L20 19L22 7L2 7L4 19L6 19Z" stroke="white" fill="none"/>
+                            <circle cx="9" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <circle cx="15" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <path d="M6 7L6 5C6 2.5 7.5 2 9 2H15C16.5 2 18 2.5 18 5L18 7" stroke="white" fill="none"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="perfil.html" class="icon-btn" id="userBtn" aria-label="Usuario">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/>
+                            <circle cx="12" cy="7" r="4" stroke="white" fill="none"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- BARRA DE ACCESO RÁPIDO (8 RECUADROS CON FONDO AZUL ACERO) -->
+    <div class="quick-access-bar">
+        <div class="container">
+            <div class="quick-access-grid">
+                <!-- Instalación -->
+                <div class="quick-item" data-recurso="instalacion">
+                    <div class="quick-icon">
+                        <img src="assets/images/instalacion.png" alt="Instalación">
+                    </div>
+                    <h4>Instalación</h4>
+                </div>
+                <!-- Montaje -->
+                <div class="quick-item" data-recurso="montaje">
+                    <div class="quick-icon">
+                        <img src="assets/images/Montaje del horno.png" alt="Montaje">
+                    </div>
+                    <h4>Montaje</h4>
+                </div>
+                <!-- Operación -->
+                <div class="quick-item" data-recurso="operacion">
+                    <div class="quick-icon">
+                        <img src="assets/images/operacion.png" alt="Operación">
+                    </div>
+                    <h4>Operación</h4>
+                </div>
+                <!-- Mantenimiento -->
+                <div class="quick-item" data-recurso="mantenimiento">
+                    <div class="quick-icon">
+                        <img src="assets/images/Mantenimiento.png" alt="Mantenimiento">
+                    </div>
+                    <h4>Mantenimiento</h4>
+                </div>
+                <!-- Diagnóstico -->
+                <div class="quick-item" data-recurso="diagnostico">
+                    <div class="quick-icon">
+                        <img src="assets/images/Diagnostico.png" alt="Diagnóstico">
+                    </div>
+                    <h4>Diagnóstico</h4>
+                </div>
+                <!-- Servicio -->
+                <div class="quick-item" data-recurso="servicio">
+                    <div class="quick-icon">
+                        <img src="assets/images/servicio.png" alt="Servicio">
+                    </div>
+                    <h4>Servicio</h4>
+                </div>
+                <!-- Recursos -->
+                <div class="quick-item" data-recurso="recursos">
+                    <div class="quick-icon">
+                        <img src="assets/images/recursos.png" alt="Recursos">
+                    </div>
+                    <h4>Recursos</h4>
+                </div>
+                <!-- Precauciones -->
+                <div class="quick-item" data-recurso="precauciones">
+                    <div class="quick-icon">
+                        <img src="assets/images/precauciones.png" alt="Precauciones">
+                    </div>
+                    <h4>Precauciones</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TÍTULO CON FONDO NARANJA FULL WIDTH Y ALTURA 150PX -->
+    <div class="titulo-soporte-full">
+        <h2>Bienvenido al Portal de Asistencia de Hornos ILLAPA</h2>
+    </div>
+
+    <!-- CONTENIDO DE SOPORTE (REESCRITO) -->
+    <div class="soporte-contenido">
+        <div class="container">
+            <div class="intro">
+                Ya sea que esté cociendo piezas de barro en un taller educativo o realizando procesos de alta temperatura en una fábrica, esta área de nuestro sitio web concentra todos los materiales necesarios para que pueda instalar, usar, conservar y reparar su horno con total seguridad. Aquí hallará guías detalladas de hornos, esquemas eléctricos, lecciones sobre controladores, interpretación de fallos, asesoría para solicitar repuestos y comunicación directa con nuestro grupo de asistencia técnica — todo diseñado para que su equipo, ya sea artesanal o industrial, funcione de forma segura y eficiente.
+            </div>
+
+            <h3>¿Qué contiene cada apartado de soporte?</h3>
+            <div class="tabla-soporte">
+                <table>
+                    <thead>
+                        <tr><th>Apartado</th><th>LO QUE ENCONTRARÁS</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Instalación</td><td>Resumen del proceso de instalación con recomendaciones de espacio y conexiones eléctricas, preparación del lugar y lista de verificación — todo lo requerido para la puesta en marcha.</td></tr>
+                        <tr><td>Montaje del horno</td><td>Sistemas Plug-n-Fire, hornos de prueba y de porcelana, modelos poligonales estándar, serie JH para cristal, hornos Jupiter expandibles, modelos cuadrados y rectangulares DaVinci, hornos comerciales de carga frontal fácil, serie eFL para estudios, hornos de tapa elevable. Sugerencias para desembalar, instrucciones de apilado de secciones y diagramas secuenciales para armar su horno con exactitud y seguridad — ayuda completa para el ensamblaje.</td></tr>
+                        <tr><td>Ventilación</td><td>Visión general de la extracción de aire, manuales de Vent-Sure, regulación de ventilación: diseños óptimos para rejillas inferiores y campanas, calculadoras de caudal y normativas de salud y seguridad para una correcta ventilación.</td></tr>
+                        <tr><td>Operación</td><td>Instrucciones y vídeos para programar el controlador: pantalla táctil Genesis, teclado Dyna-Trol, sistema de un botón, control manual con Dawson Kiln Sitter, primeros pasos de cocción, fundamentos del proceso cerámico, calibración del horno mediante termopar y ajustes de conos, asistente de calibración de conos, uso de conos pirométricos y consejos de cocción con Orton.</td></tr>
+                        <tr><td>Mantenimiento</td><td>Tareas periódicas de conservación, reemplazo de resistencias, cambio de relés, sustitución de transformadores, renovación de controles, reemplazo de fusibles y portafusibles, reparación de ladrillos refractarios — enfocado en el cuidado del horno y su durabilidad a largo plazo.</td></tr>
+                        <tr><td>Diagnóstico</td><td>Análisis general de fallos y resolución de problemas, electricidad y diagnósticos eléctricos, códigos de error, prueba de papel para verificación rápida de resistencias y relés, diagnóstico de resistencias, registro de encendido en PDF, exportación de datos de cocción desde el control Genesis.</td></tr>
+                        <tr><td>Servicio</td><td>Cómo solicitar asistencia técnica, preparación para una visita o llamada de servicio, contratación de electricista, gestión de garantías y ayuda urgente para reparación.</td></tr>
+                        <tr><td>Recursos</td><td>Biblioteca de vídeos, archivo PDF, artículos de la base de conocimiento, enlaces externos, modelos descontinuados de L&L, procedimiento de recepción del horno, diagramas de cableado y planos de dimensiones — un extenso repositorio de materiales para hornos cerámicos a su alcance.</td></tr>
+                        <tr><td>Precauciones</td><td>Medidas de seguridad en el horno, cartel de precauciones, fichas de datos de seguridad. Advertencias críticas, consejos para manejo a altas temperaturas y buenas prácticas para resguardar a las personas, los bienes y su inversión en el horno.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="contacto-soporte">
+                📞 Obtenga soporte técnico por correo electrónico y teléfono — <a href="mailto:soporte@hornosillapa.com">soporte@hornosillapa.com</a> | <a href="tel:+51929847163">+51 929847163</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER (sin cambios) -->
+<div class="section-7-wrapper">
+    <div class="top-white-bar">
+        <div class="top-flex-container">
+            <div class="email-col">
+                <div class="email-big"><a href="mailto:info@hornosillapa.com">✉️ info@hornosillapa.com</a></div>
+            </div>
+            <div class="trust-center-block">
+                <div class="trust-rounded-top"><h2>CONFÍA EN TU HORNO</h2></div>
+            </div>
+            <div class="phone-col">
+                <div class="phone-big"><a href="tel:+51929847163">📞 +51 929847163</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="dark-footer-main">
+        <div class="footer-three-columns">
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul class="footer-links">
+                    <li><a href="contacto.html">Ventas por correo electrónico</a></li>
+                    <li><a href="soporte.html">Soporte por correo electrónico</a></li>
+                    <li><a href="#">Catálogos</a></li>
+                    <li><a href="#">Conviértete en distribuidor</a></li>
+                    <li><a href="#">Empleos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <ul class="footer-links">
+                    <li><a href="soporte.html">Base de conocimientos</a></li>
+                    <li><a href="#">Videoteca</a></li>
+                    <li><a href="#">Biblioteca PDF</a></li>
+                    <li><a href="#">Enlaces útiles</a></li>
+                    <li><a href="#">Garantías</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Oficina</h4>
+                <address class="address-dark">
+                    <p>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian<br>Cusco, Perú</p>
+                    <p><strong>Teléfono:</strong> +51 929847163<br><a href="mailto:info@hornosillapa.com">info@hornosillapa.com</a></p>
+                </address>
+                <div class="office-extra">
+                    <div><a href="#">📧 Únase a nuestra lista de correo</a></div>
+                    <div><a href="#">🍪 Actualizar preferencias</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="social-row">
+            <div class="social-icons-large">
+                <a href="https://facebook.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M22 12.06C22 6.504 17.522 2 12 2S2 6.504 2 12.06c0 5.022 3.656 9.185 8.438 9.94v-7.04H7.898v-2.9h2.54V9.856c0-2.51 1.492-3.91 3.777-3.91 1.094 0 2.24.2 2.24.2v2.46h-1.262c-1.242 0-1.63.772-1.63 1.566v1.888h2.775l-.446 2.9h-2.33V22C18.344 21.245 22 17.082 22 12.06Z"/></svg></a>
+                <a href="https://instagram.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></a>
+                <a href="https://youtube.com/@hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.016 3.016 0 0 0 .502 6.186C0 8.066 0 12 0 12s0 3.934.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.016 3.016 0 0 0 2.122-2.136C24 15.934 24 12 24 12s0-3.934-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            </div>
+        </div>
+        <div class="footer-legal-final">
+            <div class="legal-copyright">
+                <span>© 2026 Hornos ILLAPA</span>
+                <div class="legal-links">
+                    <a href="#">Condiciones de uso</a>
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Términos de venta</a>
+                </div>
+            </div>
+            <div>🔥 Confianza & precisión</div>
+        </div>
+    </div>
+</div>
+
+<!-- WHATSAPP BOTÓN FLOTANTE -->
+<a href="https://wa.me/51929847163?text=Hola%21%20Quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20hornos%20ILLAPA" 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer">
+    <img src="assets/images/whatsapp.svg" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: contain;">
+</a>
+<div class="whatsapp-tooltip">¡Escríbenos por WhatsApp!</div>
+
+<script>
+    // Funcionalidad básica
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks')?.classList.toggle('active');
+    });
+    
+    const soporteLink = document.getElementById('linkSoporte');
+    if (soporteLink) soporteLink.classList.add('active');
+    
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks')?.classList.remove('active');
+        });
+    });
+    
+    document.querySelectorAll('.quick-item, .link-rapido').forEach(el => {
+        el.addEventListener('click', () => alert('📚 Recurso disponible próximamente. Contacta a soporte.'));
+    });
+</script>
+</body>
+</html>

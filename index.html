@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hornos ILLAPA | Tecnología en Cocción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ==================== NUEVA BARRA DE NAVEGACIÓN (REEMPLAZADA) ==================== -->
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo" id="logoLink">
+                <!-- Logo SVG (horno/llama) -->
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 2 9 6 9 10C9 12.5 10.5 14 12 14C13.5 14 15 12.5 15 10C15 6 12 2 12 2Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <path d="M12 14C9.5 14 7 16 7 19C7 21 9 22 12 22C15 22 17 21 17 19C17 16 14.5 14 12 14Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <rect x="10" y="17" width="4" height="2" fill="#1A3D5C"/>
+                    <circle cx="9" cy="10" r="1" fill="#FFD700"/>
+                    <circle cx="15" cy="10" r="1" fill="#FFD700"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-hornos">HORNOS</span>
+                    <span class="logo-illapa">ILLAPA</span>
+                </div>
+            </a>
+            <button class="menu-btn" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" id="linkInicio" class="active">Inicio</a></li>
+                <li><a href="caracteristicas.html" id="linkCaracteristicas">Características</a></li>
+                <li><a href="hornos.html" id="linkEncontrarHorno">Encuentra tu Horno</a></li>
+                <li><a href="soporte.html" id="linkSoporte">Soporte</a></li>
+                <li><a href="acerca.html" id="linkAcerca">Acerca de</a></li>
+                <li><a href="contacto.html" id="linkContacto">Contacto</a></li>
+                <li class="nav-icons">
+                    <a href="carrito.html" class="icon-btn" id="cartBtn" aria-label="Carrito">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 19L20 19L22 7L2 7L4 19L6 19Z" stroke="white" fill="none"/>
+                            <circle cx="9" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <circle cx="15" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <path d="M6 7L6 5C6 2.5 7.5 2 9 2H15C16.5 2 18 2.5 18 5L18 7" stroke="white" fill="none"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="perfil.html" class="icon-btn" id="userBtn" aria-label="Usuario">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/>
+                            <circle cx="12" cy="7" r="4" stroke="white" fill="none"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="mainContent">
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA DE INICIO (TODO LO DEMÁS SE MANTIENE IGUAL) -->
+    <div id="paginaInicio">
+        <!-- SECCIÓN 1: VIDEO CON BOTÓN PAUSE/PLAY -->
+        <section class="hero">
+            <video class="hero-video-bg" autoplay loop muted playsinline id="heroVideo">
+                <source src="assets/videos/hero.mp4" type="video/mp4">
+                <source src="assets/videos/fallback.mp4" type="video/mp4">
+                Tu navegador no soporta videos HTML5.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-text-bottom">
+                <p>Líderes en tecnología de cocción. Precisión, durabilidad y fácil mantenimiento.</p>
+            </div>
+            <button class="video-control-btn" id="videoControlBtn" aria-label="Pausar/Reproducir video" onclick="toggleVideo()">
+                <svg class="pause-icon" viewBox="0 0 24 24" fill="white" style="display: block;">
+                    <rect x="6" y="4" width="4" height="16" fill="white"/>
+                    <rect x="14" y="4" width="4" height="16" fill="white"/>
+                </svg>
+                <svg class="play-icon" viewBox="0 0 24 24" fill="white" style="display: none;">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+        </section>
+
+        <div class="fullwidth-image-section">
+            <div class="fullwidth-image"><img src="assets/images/kiln-collection.webp" alt="Hornos cerámicos"></div>
+            <div class="floating-btn-wrapper"><a href="hornos.html" class="btn-find">ENCUENTRA TU HORNO</a></div>
+        </div>
+
+        <section class="carousel-section">
+            <div class="carousel-wrapper">
+                <div class="orange-bar-fixed">
+                    <span>Características Principales</span>
+                    <span class="decorative-arrows">❯❯❯❯</span>
+                </div>
+                <div class="carousel-slider" id="carouselSlider"></div>
+            </div>
+        </section>
+
+        <section class="section-4">
+            <div class="split-layout">
+                <div class="split-image"><img src="assets/images/backup-2087389_1280.jpg"></div>
+                <div class="split-text"><h2>PIONEROS EN TECNOLOGÍA DE COCCIÓN</h2><ul class="feature-list-easy"><li>INSTALACIÓN SIN COMPLICACIONES</li><li>CONTROLES INTUITIVOS PARA CUALQUIER USUARIO</li><li>DESMONTAJE SENCILLO PARA LIMPIEZA</li></ul><a href="caracteristicas.html" class="btn-aprende">Descubre más beneficios</a></div>
+            </div>
+        </section>
+
+        <section class="testimonios-section">
+            <div class="testimonios-wrapper">
+                <div class="testimonios-orange-bar">
+                    <span>Testimonios</span>
+                    <span class="decorative-arrows">❯❯❯❯</span>
+                </div>
+                <div class="testimonios-slider" id="testimoniosSlider"></div>
+            </div>
+        </section>
+
+        <section class="instagram-section">
+            <div class="container">
+                <div class="instagram-brand-stack">
+                    <div class="insta-logo-circle"><svg viewBox="0 0 24 24" fill="white" width="44" height="44"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></div>
+                    <div class="instagram-follow-text">Síguenos en Instagram</div>
+                    <div class="instagram-full-handle">HornosILLAPA@ambar</div>
+                </div>
+                <div class="instagram-stats-row">
+                    <div class="stats-group"><div class="stat"><span class="stat-number">201</span><span class="stat-label">Publicaciones</span></div><div class="stat"><span class="stat-number">7,2K</span><span class="stat-label">Seguidores</span></div><div class="stat"><span class="stat-number">446</span><span class="stat-label">Siguiendo</span></div></div>
+                    <a href="https://instagram.com/hornosillapa" target="_blank" class="instagram-follow-btn-icon" id="instagramFollowBtn"><svg class="btn-icon-small" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg>Seguir</a>
+                </div>
+                <div class="instagram-grid">
+                    <div class="instagram-post"><img src="assets/images/instagram-01.jpg"><div class="instagram-post-stats"><span>❤️ 12</span><span>💬 3</span></div><div class="instagram-post-caption"><p>¡Reúneos el gran día de la casa! ¡Vamos a cocinar!</p></div></div>
+                    <div class="instagram-post"><img src="assets/images/instagram-02.jpg"><div class="instagram-post-stats"><span>❤️ 8</span><span>💬 2</span></div><div class="instagram-post-caption"><p>¡Nos vamos a divertir! Es un día increíble.</p></div></div>
+                    <div class="instagram-post"><img src="assets/images/instagram-03.jpg"><div class="instagram-post-stats"><span>❤️ 24</span><span>💬 7</span></div><div class="instagram-post-caption"><p>New test kitchen in the house!</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-7-wrapper">
+            <div class="top-white-bar"><div class="top-flex-container"><div class="email-col"><div class="email-big"><a href="mailto:info@hornosillapa.com">✉️ info@hornosillapa.com</a></div></div><div class="trust-center-block"><div class="trust-rounded-top"><h2>CONFÍA EN TU HORNO</h2></div></div><div class="phone-col"><div class="phone-big"><a href="tel:+51929847163">📞 +51 929847163</a></div></div></div></div>
+            <div class="dark-footer-main"><div class="footer-three-columns"><div class="footer-col"><h4>Contacto</h4><ul class="footer-links"><li><a href="contacto.html">Ventas por correo electrónico</a></li><li><a href="soporte.html">Soporte por correo electrónico</a></li><li><a href="#">Catálogos</a></li><li><a href="#">Conviértete en distribuidor</a></li><li><a href="#">Empleos</a></li></ul></div><div class="footer-col"><h4>Recursos</h4><ul class="footer-links"><li><a href="soporte.html">Base de conocimientos</a></li><li><a href="#">Videoteca</a></li><li><a href="#">Biblioteca PDF</a></li><li><a href="#">Enlaces útiles</a></li><li><a href="#">Garantías</a></li></ul></div><div class="footer-col"><h4>Oficina</h4><address class="address-dark"><p>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian<br>Cusco, Perú</p><p><strong>Teléfono:</strong> +51 929847163<br><a href="mailto:info@hornosillapa.com">info@hornosillapa.com</a></p></address><div class="office-extra"><div><a href="#">📧 Únase a nuestra lista de correo</a></div><div><a href="#">🍪 Actualizar preferencias</a></div></div></div></div><div class="social-row"><div class="social-icons-large"><a href="https://facebook.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M22 12.06C22 6.504 17.522 2 12 2S2 6.504 2 12.06c0 5.022 3.656 9.185 8.438 9.94v-7.04H7.898v-2.9h2.54V9.856c0-2.51 1.492-3.91 3.777-3.91 1.094 0 2.24.2 2.24.2v2.46h-1.262c-1.242 0-1.63.772-1.63 1.566v1.888h2.775l-.446 2.9h-2.33V22C18.344 21.245 22 17.082 22 12.06Z"/></svg></a><a href="https://instagram.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></a><a href="https://youtube.com/@hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.016 3.016 0 0 0 .502 6.186C0 8.066 0 12 0 12s0 3.934.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.016 3.016 0 0 0 2.122-2.136C24 15.934 24 12 24 12s0-3.934-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div><div class="footer-legal-final"><div class="legal-copyright"><span>© 2026 Hornos ILLAPA</span><div class="legal-links"><a href="#">Condiciones de uso</a><a href="#">Política de privacidad</a><a href="#">Términos de venta</a></div></div><div>🔥 Confianza & precisión</div></div></div>
+        </div>
+    </div>
+
+    <!-- PÁGINA VACÍA DE CARACTERÍSTICAS (oculta por defecto) -->
+    <div id="paginaCaracteristicas" style="display: none;">
+        <div class="pagina-vacia">
+            <h1>🚀 Características</h1>
+            <p>Esta página está en construcción. Pronto encontrarás toda la información sobre las características de nuestros hornos.</p>
+            <a href="index.html" class="btn-volver" id="volverInicioCarac">← Volver al inicio</a>
+        </div>
+    </div>
+</main>
+
+<!-- WHATSAPP BOTÓN FLOTANTE -->
+<a href="https://wa.me/51929847163?text=Hola%21%20Quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20hornos%20ILLAPA" 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer">
+    <img src="assets/images/whatsapp.svg" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: contain;">
+</a>
+<div class="whatsapp-tooltip">¡Escríbenos por WhatsApp!</div>
+
+<script>
+    // ==================== NAVEGACIÓN ENTRE PÁGINAS Y RESALTE DE MENÚ ====================
+    const paginaInicio = document.getElementById('paginaInicio');
+    const paginaCaracteristicas = document.getElementById('paginaCaracteristicas');
+    
+    const linkInicio = document.getElementById('linkInicio');
+    const linkCaracteristicas = document.getElementById('linkCaracteristicas');
+    const linkEncontrarHorno = document.getElementById('linkEncontrarHorno');
+    const linkSoporte = document.getElementById('linkSoporte');
+    const linkAcerca = document.getElementById('linkAcerca');
+    const linkContacto = document.getElementById('linkContacto');
+    const logoLink = document.getElementById('logoLink');
+    
+    function setActiveLink(activeElement) {
+        const allLinks = [linkInicio, linkCaracteristicas, linkEncontrarHorno, linkSoporte, linkAcerca, linkContacto];
+        allLinks.forEach(link => {
+            if (link) link.classList.remove('active');
+        });
+        if (activeElement) activeElement.classList.add('active');
+    }
+    
+    function mostrarInicio() {
+        paginaInicio.style.display = 'block';
+        paginaCaracteristicas.style.display = 'none';
+        setActiveLink(linkInicio);
+    }
+    
+    function mostrarCaracteristicas() {
+        paginaInicio.style.display = 'none';
+        paginaCaracteristicas.style.display = 'block';
+        setActiveLink(linkCaracteristicas);
+    }
+    
+    if (linkInicio) linkInicio.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+
+    if (logoLink) logoLink.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+    if (document.getElementById('volverInicioCarac')) {
+        document.getElementById('volverInicioCarac').addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+    }
+    
+    // ==================== CONTROL DE VIDEO ====================
+    const video = document.getElementById('heroVideo');
+    const controlBtn = document.getElementById('videoControlBtn');
+    let isVideoPlaying = true;
+    
+    window.toggleVideo = function() {
+        if (!video) return;
+        const playIcon = controlBtn.querySelector('.play-icon');
+        const pauseIcon = controlBtn.querySelector('.pause-icon');
+        
+        if (isVideoPlaying) {
+            video.pause();
+            if (playIcon) playIcon.style.display = 'block';
+            if (pauseIcon) pauseIcon.style.display = 'none';
+        } else {
+            video.play();
+            if (playIcon) playIcon.style.display = 'none';
+            if (pauseIcon) pauseIcon.style.display = 'block';
+        }
+        isVideoPlaying = !isVideoPlaying;
+    };
+    
+    if (video) {
+        video.addEventListener('pause', () => {
+            isVideoPlaying = false;
+            const playIcon = controlBtn?.querySelector('.play-icon');
+            const pauseIcon = controlBtn?.querySelector('.pause-icon');
+            if (playIcon) playIcon.style.display = 'block';
+            if (pauseIcon) pauseIcon.style.display = 'none';
+        });
+        video.addEventListener('play', () => {
+            isVideoPlaying = true;
+            const playIcon = controlBtn?.querySelector('.play-icon');
+            const pauseIcon = controlBtn?.querySelector('.pause-icon');
+            if (playIcon) playIcon.style.display = 'none';
+            if (pauseIcon) pauseIcon.style.display = 'block';
+        });
+    }
+    
+    // ==================== CARRUSEL PRINCIPAL ====================
+    const carouselData = [
+        {subtitle:"FACILIDAD Y SEGURIDAD DE MANTENIMIENTO",features:["Panel Abierto","Más seguro","Cableado codificado","Herramientas estándar"],image:"assets/images/metallurgy-2932946_1280.jpg",link:"#"},
+        {subtitle:"TERMINALES DE ELEMENTOS SIN CRIMP",features:["Sin engarce","Cambio fácil","Sin herramientas especiales","Alta temperatura"],image:"assets/images/metallurgy-2932947_1280.jpg",link:"#"},
+        {subtitle:"CONTROL DE ZONA",features:["Arranques uniformes","2-3 zonas","Ayuda al envejecimiento","Cargas desiguales"],image:"assets/images/metallurgy-2932942_1280.jpg",link:"#"},
+        {subtitle:"CONTROLADOR INTELIGENTE",features:["Creación de rampas y mesetas tanto de subida como de bajada","Programas preestablecidos y personalizados","20 segmentos programables para crear la quema ideal"],image:"assets/images/kitchen-4886892_1280.jpg",link:"#"}
+    ];
+    let currentIndexCarousel = 0;
+    const carouselSlider = document.getElementById('carouselSlider');
+    function buildCarouselSlides() {
+        if (!carouselSlider) return;
+        carouselSlider.innerHTML = '';
+        carouselData.forEach((item, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            const dotsHtml = carouselData.map((_, dotIdx) => `<span class="dot ${dotIdx === idx ? 'active' : ''}" data-index="${dotIdx}"></span>`).join('');
+            slide.innerHTML = `
+                <div class="carousel-image"><img src="${item.image}" alt="${item.subtitle}"></div>
+                <div class="carousel-text">
+                    <a href="${item.link}" class="carousel-subtitle-link"><h3 class="carousel-subtitle">${item.subtitle}</h3></a>
+                    <ul class="carousel-list">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                    <div class="carousel-nav">
+                        <button class="carousel-arrow carousel-prev">«</button>
+                        <div class="carousel-dots">${dotsHtml}</div>
+                        <button class="carousel-arrow carousel-next">»</button>
+                    </div>
+                </div>
+            `;
+            carouselSlider.appendChild(slide);
+        });
+        attachCarouselEvents();
+        updateCarouselPosition();
+    }
+    function attachCarouselEvents() {
+        document.querySelectorAll('.carousel-prev').forEach(btn => btn.addEventListener('click', () => {
+            currentIndexCarousel = (currentIndexCarousel - 1 + carouselData.length) % carouselData.length;
+            updateCarouselPosition();
+        }));
+        document.querySelectorAll('.carousel-next').forEach(btn => btn.addEventListener('click', () => {
+            currentIndexCarousel = (currentIndexCarousel + 1) % carouselData.length;
+            updateCarouselPosition();
+        }));
+        document.querySelectorAll('.carousel-dots .dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-index'));
+                if (!isNaN(idx)) { currentIndexCarousel = idx; updateCarouselPosition(); }
+            });
+        });
+    }
+    function updateCarouselPosition() {
+        if (!carouselSlider) return;
+        carouselSlider.style.transform = `translateX(-${currentIndexCarousel * 100}%)`;
+        document.querySelectorAll('.carousel-slide').forEach((slide, slideIdx) => {
+            const dots = slide.querySelectorAll('.dot');
+            dots.forEach((dot, dotIdx) => {
+                dot.classList.toggle('active', dotIdx === currentIndexCarousel);
+            });
+        });
+    }
+    buildCarouselSlides();
+    
+    // ==================== CARRUSEL DE TESTIMONIOS ====================
+    const testimonialData = [
+        {name:"Carlos Méndez",testimonial:"Desde que incorporamos el Illapa a nuestro taller, los tiempos de cocción se redujeron significativamente y la calidad de nuestros productos cerámicos mejoró notablemente. La inversión se recuperó en menos de seis meses.",image:"assets/images/girl-677058_1280.jpg"},
+        {name:"Ana Lucía R.",testimonial:"La diferencia térmica es impresionante: temperaturas uniformes en cada esquina del horno. Nuestro consumo energético bajó un 25% y la consistencia en los acabados superió todas las expectativas.",image:"assets/images/adult-3086307_1280.jpg"},
+        {name:"Fernando Salas",testimonial:"Después de 15 años usando diferentes marcas, el Illapa marcó la diferencia. La construcción robusta y el servicio técnico me dieron la confianza que necesitaba para escalar mi producción.",image:"assets/images/gears-1236578_1280.jpg"},
+        {name:"Mariana Ponce",testimonial:"Los controles digitales son extremadamente precisos y la interfaz tan sencilla que cualquiera de mis empleados la aprende en minutos. El soporte siempre estuvo disponible cuando lo necesité.",image:"assets/images/black-and-white-2695375_1280.jpg"},
+        {name:"Luz Fernández",testimonial:"Mi taller quedó transformado: hornear ya no es una preocupación sino una parte disfruta del proceso creativo. La durabilidad del equipo me da tranquilidad para los próximos años.",image:"assets/images/girl-7282118_1280.jpg"}
+    ];
+    let currentIndexTestimonios = 0;
+    const testimoniosSlider = document.getElementById('testimoniosSlider');
+    function buildTestimoniosSlides() {
+        if (!testimoniosSlider) return;
+        testimoniosSlider.innerHTML = '';
+        testimonialData.forEach((item, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'testimonios-slide';
+            const dotsHtml = testimonialData.map((_, dotIdx) => `<span class="dot ${dotIdx === idx ? 'active' : ''}" data-index="${dotIdx}"></span>`).join('');
+            slide.innerHTML = `
+                <div class="testimonio-text">
+                    <h3 class="testimonio-nombre">${item.name}</h3>
+                    <div class="testimonio-descripcion">"${item.testimonial}"</div>
+                    <div class="testimonios-nav">
+                        <button class="testimonios-arrow testimonios-prev">«</button>
+                        <div class="testimonios-dots">${dotsHtml}</div>
+                        <button class="testimonios-arrow testimonios-next">»</button>
+                    </div>
+                </div>
+                <div class="testimonio-image"><img src="${item.image}" alt="${item.name}"></div>
+            `;
+            testimoniosSlider.appendChild(slide);
+        });
+        attachTestimoniosEvents();
+        updateTestimoniosPosition();
+    }
+    function attachTestimoniosEvents() {
+        document.querySelectorAll('.testimonios-prev').forEach(btn => btn.addEventListener('click', () => {
+            currentIndexTestimonios = (currentIndexTestimonios - 1 + testimonialData.length) % testimonialData.length;
+            updateTestimoniosPosition();
+        }));
+        document.querySelectorAll('.testimonios-next').forEach(btn => btn.addEventListener('click', () => {
+            currentIndexTestimonios = (currentIndexTestimonios + 1) % testimonialData.length;
+            updateTestimoniosPosition();
+        }));
+        document.querySelectorAll('.testimonios-dots .dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-index'));
+                if (!isNaN(idx)) { currentIndexTestimonios = idx; updateTestimoniosPosition(); }
+            });
+        });
+    }
+    function updateTestimoniosPosition() {
+        if (!testimoniosSlider) return;
+        testimoniosSlider.style.transform = `translateX(-${currentIndexTestimonios * 100}%)`;
+        document.querySelectorAll('.testimonios-slide').forEach((slide, slideIdx) => {
+            const dots = slide.querySelectorAll('.dot');
+            dots.forEach((dot, dotIdx) => {
+                dot.classList.toggle('active', dotIdx === currentIndexTestimonios);
+            });
+        });
+    }
+    buildTestimoniosSlides();
+    
+    // ==================== CARRITO DE COMPRAS ====================
+    let cart = JSON.parse(localStorage.getItem('illapa_cart')) || [];
+    function saveCart() { localStorage.setItem('illapa_cart', JSON.stringify(cart)); updateCartUI(); }
+    function updateCartUI() {
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        if (cartCount) cartCount.textContent = totalItems;
+        if (!cartItemsDiv) return;
+        if (cart.length === 0) { 
+            cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888;">Tu carrito está vacío</p>'; 
+            if (cartTotalSpan) cartTotalSpan.innerHTML = 'Total: $0 USD'; 
+            return; 
+        }
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${item.nombre}</div>
+                    <div class="cart-item-price">$${item.precio} USD</div>
+                </div>
+                <div class="cart-item-quantity">
+                    <button class="cart-qty-btn" data-id="${item.id}" data-change="-1">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="cart-qty-btn" data-id="${item.id}" data-change="1">+</button>
+                    <button class="cart-remove-btn" data-id="${item.id}">✕</button>
+                </div>
+                <div style="min-width:70px; text-align:right;">$${item.precio * item.quantity} USD</div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.cart-qty-btn').forEach(btn => { 
+            btn.addEventListener('click', (e) => { 
+                const id = parseInt(btn.dataset.id); const change = parseInt(btn.dataset.change); 
+                const item = cart.find(i => i.id === id); 
+                if (item) { item.quantity += change; if (item.quantity <= 0) cart = cart.filter(i => i.id !== id); saveCart(); } 
+            }); 
+        });
+        document.querySelectorAll('.cart-remove-btn').forEach(btn => { 
+            btn.addEventListener('click', (e) => { cart = cart.filter(i => i.id !== parseInt(btn.dataset.id)); saveCart(); }); 
+        });
+        const total = cart.reduce((sum, item) => sum + (item.precio * item.quantity), 0);
+        if (cartTotalSpan) cartTotalSpan.innerHTML = `Total: $${total} USD`;
+    }
+    function addToCart(product) { 
+        const existing = cart.find(i => i.id === product.id); 
+        if (existing) existing.quantity++; 
+        else cart.push({ ...product, quantity: 1 }); 
+        saveCart(); 
+        alert(`✅ ${product.nombre} agregado al carrito`); 
+    }
+
+function initEcommerce() { updateCartUI(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initEcommerce);
+    else initEcommerce();
+    
+    // ==================== EVENTOS GENERALES ====================
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks')?.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => {
+        document.getElementById('navLinks')?.classList.remove('active');
+    }));
+    
+</script>
+</body>
+</html>

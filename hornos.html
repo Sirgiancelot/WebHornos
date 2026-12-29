@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hornos ILLAPA | Encuentra tu Horno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 2 9 6 9 10C9 12.5 10.5 14 12 14C13.5 14 15 12.5 15 10C15 6 12 2 12 2Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <path d="M12 14C9.5 14 7 16 7 19C7 21 9 22 12 22C15 22 17 21 17 19C17 16 14.5 14 12 14Z" fill="#F47B20" stroke="#F47B20" stroke-width="0.5"/>
+                    <rect x="10" y="17" width="4" height="2" fill="#1A3D5C"/>
+                    <circle cx="9" cy="10" r="1" fill="#FFD700"/>
+                    <circle cx="15" cy="10" r="1" fill="#FFD700"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-hornos">HORNOS</span>
+                    <span class="logo-illapa">ILLAPA</span>
+                </div>
+            </a>
+            <button class="menu-btn" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="caracteristicas.html">Características</a></li>
+                <li><a href="hornos.html" class="active">Encuentra tu Horno</a></li>
+                <li><a href="soporte.html">Soporte</a></li>
+                <li><a href="acerca.html">Acerca de</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+                <li class="nav-icons">
+                    <a href="carrito.html" class="icon-btn" id="cartBtn" aria-label="Carrito de compras">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M6 19L20 19L22 7L2 7L4 19L6 19Z" stroke="white" fill="none"/>
+                            <circle cx="9" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <circle cx="15" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <path d="M6 7L6 5C6 2.5 7.5 2 9 2H15C16.5 2 18 2.5 18 5L18 7" stroke="white" fill="none"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="perfil.html" class="icon-btn" id="userBtn" aria-label="Usuario">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/>
+                            <circle cx="12" cy="7" r="4" stroke="white" fill="none"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="shop-hero">
+        <img class="shop-hero-bg" src="assets/images/shop-hero-bg.jpg" alt="Horno cerámico de fondo">
+        <div class="shop-hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">NUESTRA TIENDA</h1>
+            <div class="hero-subtitle-wrapper">
+                <div class="hero-subtitle">Encuentra el horno, repuestos y accesorios que necesitas</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <button class="filter-btn active" data-category="hornos">Hornos</button>
+                <button class="filter-btn" data-category="controladores">Controladores</button>
+                <button class="filter-btn" data-category="repuestos">Repuestos</button>
+                <button class="filter-btn" data-category="accesorios">Accesorios</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="section-7-wrapper">
+        <div class="top-white-bar">
+            <div class="top-flex-container">
+                <div class="contact-left">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24" fill="white">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
+                    <a href="mailto:ventas@hornos.illapa.com" class="email-link">ventas@hornos.illapa.com</a>
+                </div>
+                <div class="trust-center-block"><div class="trust-rounded-top"><h2>CONFÍA EN TU HORNO</h2></div></div>
+                <div class="phone-col"><div class="phone-big"><a href="tel:+51929847163">📞 +51 929847163</a></div></div>
+            </div>
+        </div>
+        <div class="dark-footer-main">
+            <div class="footer-three-columns">
+                <div class="footer-col"><h4>Contacto</h4><ul class="footer-links"><li><a href="contacto.html">Ventas por correo electrónico</a></li><li><a href="soporte.html">Soporte por correo electrónico</a></li><li><a href="#">Catálogos</a></li><li><a href="#">Conviértete en distribuidor</a></li><li><a href="#">Empleos</a></li></ul></div>
+                <div class="footer-col"><h4>Recursos</h4><ul class="footer-links"><li><a href="soporte.html">Base de conocimientos</a></li><li><a href="#">Videoteca</a></li><li><a href="#">Biblioteca PDF</a></li><li><a href="#">Enlaces útiles</a></li><li><a href="#">Garantías</a></li></ul></div>
+                <div class="footer-col"><h4>Oficina</h4><address class="address-dark"><p>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian<br>Cusco, Perú</p><p><strong>Teléfono:</strong> +51 929847163<br><a href="mailto:info@hornosillapa.com">info@hornosillapa.com</a></p></address><div class="office-extra"><div><a href="#">📧 Únase a nuestra lista de correo</a></div><div><a href="#">🍪 Actualizar preferencias</a></div></div></div>
+            </div>
+            <div class="social-row">
+                <div class="social-icons-large">
+                    <a href="https://facebook.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M22 12.06C22 6.504 17.522 2 12 2S2 6.504 2 12.06c0 5.022 3.656 9.185 8.438 9.94v-7.04H7.898v-2.9h2.54V9.856c0-2.51 1.492-3.91 3.777-3.91 1.094 0 2.24.2 2.24.2v2.46h-1.262c-1.242 0-1.63.772-1.63 1.566v1.888h2.775l-.446 2.9h-2.33V22C18.344 21.245 22 17.082 22 12.06Z"/></svg></a>
+                    <a href="https://instagram.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></a>
+                    <a href="https://youtube.com/@hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.016 3.016 0 0 0 .502 6.186C0 8.066 0 12 0 12s0 3.934.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.016 3.016 0 0 0 2.122-2.136C24 15.934 24 12 24 12s0-3.934-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-legal-final">
+                <div class="legal-copyright"><span>© 2026 Hornos ILLAPA</span><div class="legal-links"><a href="#">Condiciones de uso</a><a href="#">Política de privacidad</a><a href="#">Términos de venta</a></div></div>
+                <div>🔥 Confianza & precisión</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- MODALES -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeCartModal">&times;</span>
+        <h3>🛒 Carrito de compras</h3>
+        <div id="cartItems" class="cart-items-container"></div>
+        <div id="cartTotal" class="cart-total"></div>
+        <div class="payment-options">
+            <button class="payment-btn" id="checkoutBtn">Proceder al pago</button>
+        </div>
+    </div>
+</div>
+
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closePaymentModal">&times;</span>
+        <h3>💰 Selecciona método de pago</h3>
+        <div class="payment-options">
+            <button class="payment-btn" id="creditCardPay"><svg viewBox="0 0 24 24" fill="white" width="20" height="20"><rect x="2" y="5" width="20" height="14" rx="2" stroke="white" fill="none"/></svg>Tarjeta de Crédito/Débito</button>
+            <button class="payment-btn" id="paypalPay"><svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M7.076 21.337H2.372l1.704-8.23h4.704c1.253 0 2.202.262 2.847.786.645.524.967 1.203.967 2.038 0 .835-.322 1.514-.967 2.038-.645.524-1.594.786-2.847.786h-1.8l-.9 4.582zm.567-6.266c.283 0 .509-.045.678-.134.169-.09.297-.202.384-.338.087-.136.13-.296.13-.48 0-.184-.043-.344-.13-.48-.087-.136-.215-.248-.384-.338-.169-.09-.395-.134-.678-.134h-1.6l-.6 2.904h1.6zM22.226 21.337h-4.704l1.704-8.23h4.704c1.253 0 2.202.262 2.847.786.645.524.967 1.203.967 2.038 0 .835-.322 1.514-.967 2.038-.645.524-1.594.786-2.847.786h-1.8l-.9 4.582zm.567-6.266c.283 0 .509-.045.678-.134.169-.09.297-.202.384-.338.087-.136.13-.296.13-.48 0-.184-.043-.344-.13-.48-.087-.136-.215-.248-.384-.338-.169-.09-.395-.134-.678-.134h-1.6l-.6 2.904h1.6z"/></svg>PayPal</button>
+            <button class="payment-btn" id="gpayPay"><svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M9.5 10.5h-2v3h2c.8 0 1.5-.7 1.5-1.5s-.7-1.5-1.5-1.5zm5.5 0h-2v3h2c.8 0 1.5-.7 1.5-1.5s-.7-1.5-1.5-1.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15h-1v-1h-2v1h-1v-6h1v1h2v-1h1v6zm4-4.5c0 1.4-1.1 2.5-2.5 2.5h-2.5v-6h2.5c1.4 0 2.5 1.1 2.5 2.5v1z"/></svg>Google Pay</button>
+        </div>
+    </div>
+</div>
+
+<div id="userModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeUserModal">&times;</span>
+        <h3 id="userModalTitle">👤 Iniciar Sesión</h3>
+        <div id="loginForm">
+            <div class="input-group"><label>Email</label><input type="email" id="loginEmail" placeholder="correo@ejemplo.com"></div>
+            <div class="input-group"><label>Contraseña</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+            <div class="login-buttons"><button class="login-btn" id="loginSubmitBtn">Iniciar Sesión</button></div>
+            <div class="switch-form">¿No tienes cuenta? <span class="switch-link" id="showRegister">Regístrate aquí</span></div>
+        </div>
+        <div id="registerForm" style="display: none;">
+            <div class="input-group"><label>Nombre completo</label><input type="text" id="regName" placeholder="Ej: Juan Pérez"></div>
+            <div class="input-group"><label>Email</label><input type="email" id="regEmail" placeholder="correo@ejemplo.com"></div>
+            <div class="input-group"><label>Teléfono</label><input type="tel" id="regPhone" placeholder="+51 999 999 999"></div>
+            <div class="input-group"><label>Dirección</label><input type="text" id="regAddress" placeholder="Tu dirección"></div>
+            <div class="input-group"><label>Contraseña</label><input type="password" id="regPassword" placeholder="••••••••"></div>
+            <div class="input-group"><label>Confirmar contraseña</label><input type="password" id="regConfirmPassword" placeholder="••••••••"></div>
+            <div class="login-buttons"><button class="login-btn" id="registerSubmitBtn">Registrarse</button></div>
+            <div class="switch-form">¿Ya tienes cuenta? <span class="switch-link" id="showLogin">Inicia sesión aquí</span></div>
+        </div>
+        <div id="userProfile" style="display: none;">
+            <p style="text-align:center; margin-bottom:1rem;">✅ Sesión iniciada</p>
+            <p><strong>Nombre:</strong> <span id="displayName"></span></p>
+            <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+            <p><strong>Teléfono:</strong> <span id="displayPhone"></span></p>
+            <p><strong>Dirección:</strong> <span id="displayAddress"></span></p>
+            <button class="login-btn" id="logoutBtn" style="margin-top:1rem; width:100%;">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+<a href="https://wa.me/51929847163?text=Hola%21%20Quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20hornos%20ILLAPA" class="whatsapp-float" target="_blank"><img src="assets/images/whatsapp.svg" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: contain;"></a>
+<div class="whatsapp-tooltip">¡Escríbenos por WhatsApp!</div>
+
+<script>
+    console.log("Página tienda cargada - Hornos ILLAPA");
+
+    const productos = [
+        { id: 1, nombre: "Horno ILLAPA Pro", descripcion: "Horno cerámico profesional 120L", precio: 1299, categoria: "hornos", imagen: "assets/images/product-01.jpg" },
+        { id: 2, nombre: "Horno ILLAPA Elite", descripcion: "Horno de alta gama 180L", precio: 1899, categoria: "hornos", imagen: "assets/images/product-02.jpg" },
+        { id: 3, nombre: "Horno ILLAPA Compact", descripcion: "Horno compacto 80L", precio: 899, categoria: "hornos", imagen: "assets/images/product-03.jpg" },
+        { id: 4, nombre: "Horno ILLAPA Industrial", descripcion: "Horno gran capacidad 300L", precio: 3299, categoria: "hornos", imagen: "assets/images/product-04.jpg" },
+        { id: 5, nombre: "Horno ILLAPA Digital", descripcion: "Horno semiprofesional 150L", precio: 1599, categoria: "hornos", imagen: "assets/images/dreamstime-alfarero-229899355.jpg" },
+        { id: 6, nombre: "Horno ILLAPA Rapid", descripcion: "Horno de alta velocidad", precio: 1199, categoria: "hornos", imagen: "assets/images/dreamstime-horno-4837936.jpg" },
+        { id: 7, nombre: "Controlador Génesis", descripcion: "Controlador digital con WiFi", precio: 349, categoria: "controladores", imagen: "assets/images/product-07.jpg" },
+        { id: 8, nombre: "Controlador Digital", descripcion: "Controlador básico LCD", precio: 199, categoria: "controladores", imagen: "assets/images/product-08.jpg" },
+        { id: 9, nombre: "Termopar tipo K", descripcion: "Termopar de alta precisión", precio: 45, categoria: "repuestos", imagen: "assets/images/thermometer-3904288_1280.jpg" },
+        { id: 10, nombre: "Resistencia cerámica", descripcion: "Elemento calefactor", precio: 89, categoria: "repuestos", imagen: "assets/images/product-10.jpg" },
+        { id: 11, nombre: "Estante refractario", descripcion: "Estante para cocciones", precio: 59, categoria: "accesorios", imagen: "assets/images/product-11.jpg" },
+        { id: 12, nombre: "Pinzas para cerámica", descripcion: "Pinzas de acero inoxidable", precio: 29, categoria: "accesorios", imagen: "assets/images/thermometer-7367471_1280.jpg" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('illapa_cart')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    function saveCart() { localStorage.setItem('illapa_cart', JSON.stringify(cart)); updateCartUI(); }
+    function updateCartUI() {
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        if (cart.length === 0) { cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888;">Tu carrito está vacío</p>'; cartTotalSpan.innerHTML = 'Total: $0 USD'; return; }
+        cartItemsDiv.innerHTML = cart.map(item => `<div class="cart-item"><div class="cart-item-info"><div class="cart-item-title">${item.nombre}</div><div class="cart-item-price">$${item.precio} USD</div></div><div class="cart-item-quantity"><button class="cart-qty-btn" data-id="${item.id}" data-change="-1">-</button><span>${item.quantity}</span><button class="cart-qty-btn" data-id="${item.id}" data-change="1">+</button><button class="cart-remove-btn" data-id="${item.id}">✕</button></div><div style="min-width:70px; text-align:right;">$${item.precio * item.quantity} USD</div></div>`).join('');
+        document.querySelectorAll('.cart-qty-btn').forEach(btn => { btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); const change = parseInt(btn.dataset.change); const item = cart.find(i => i.id === id); if (item) { item.quantity += change; if (item.quantity <= 0) cart = cart.filter(i => i.id !== id); saveCart(); } }); });
+        document.querySelectorAll('.cart-remove-btn').forEach(btn => { btn.addEventListener('click', () => { cart = cart.filter(i => i.id !== parseInt(btn.dataset.id)); saveCart(); }); });
+        const total = cart.reduce((sum, item) => sum + (item.precio * item.quantity), 0);
+        cartTotalSpan.innerHTML = `Total: $${total} USD`;
+    }
+    function addToCart(product) { const existing = cart.find(i => i.id === product.id); if (existing) existing.quantity++; else cart.push({ ...product, quantity: 1 }); saveCart(); alert(`✅ ${product.nombre} agregado al carrito`); }
+
+    function saveUsers() { localStorage.setItem('users', JSON.stringify(users)); }
+    function saveCurrentUser() { localStorage.setItem('currentUser', JSON.stringify(currentUser)); updateUserUI(); }
+    function updateUserUI() {
+        const userBtn = document.getElementById('userBtn');
+        if (currentUser) userBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/><circle cx="12" cy="7" r="4" stroke="white" fill="none"/></svg><span class="user-name">${currentUser.name.split(' ')[0]}</span>`;
+        else userBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/><circle cx="12" cy="7" r="4" stroke="white" fill="none"/></svg>`;
+    }
+
+    const productsGrid = document.getElementById('productsGrid');
+    let currentCategory = 'hornos';
+    function renderProducts() {
+        const filtered = productos.filter(p => p.categoria === currentCategory);
+        if (filtered.length === 0) { productsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">No hay productos</div>'; return; }
+        productsGrid.innerHTML = filtered.map(product => `<a href="producto-${product.id}.html" class="product-card" style="text-decoration:none; color:inherit;"><div class="product-image"><img src="${product.imagen}" alt="${product.nombre}" onerror="this.src='assets/images/kiln-collection.webp'"></div><div class="product-overlay"><h3 class="product-title">${product.nombre}</h3><p class="product-description">${product.descripcion}</p><div class="product-price">$${product.precio} <span>USD</span></div><button class="btn-add-cart" data-id="${product.id}" data-name="${product.nombre}" data-precio="${product.precio}" onclick="event.preventDefault(); addToCart({ id: parseInt(this.dataset.id), nombre: this.dataset.name, precio: parseInt(this.dataset.precio) });">Añadir al carrito</button></div></a>`).join('');
+        document.querySelectorAll('.btn-add-cart').forEach(btn => { btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); addToCart({ id: parseInt(btn.dataset.id), nombre: btn.dataset.name, precio: parseInt(btn.dataset.precio) }); }); });
+    }
+    function setupFilters() { document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentCategory = btn.dataset.category; renderProducts(); }); }); }
+    renderProducts(); setupFilters(); updateCartUI(); updateUserUI();
+
+    const cartModal = document.getElementById('cartModal'), paymentModal = document.getElementById('paymentModal'), userModal = document.getElementById('userModal');
+    document.getElementById('cartBtn').onclick = () => cartModal.classList.add('active');
+    document.getElementById('closeCartModal').onclick = () => cartModal.classList.remove('active');
+    document.getElementById('closePaymentModal').onclick = () => paymentModal.classList.remove('active');
+    document.getElementById('closeUserModal').onclick = () => userModal.classList.remove('active');
+    document.getElementById('checkoutBtn').onclick = () => { if (cart.length === 0) alert('Carrito vacío'); else { cartModal.classList.remove('active'); paymentModal.classList.add('active'); } };
+    document.getElementById('creditCardPay').onclick = () => { alert('💳 Pago con Tarjeta procesado (demo)\nTotal: $' + cart.reduce((s,i)=>s+(i.precio*i.quantity),0) + ' USD'); paymentModal.classList.remove('active'); cart = []; saveCart(); };
+    document.getElementById('paypalPay').onclick = () => { alert('💰 Pago con PayPal procesado (demo)\nTotal: $' + cart.reduce((s,i)=>s+(i.precio*i.quantity),0) + ' USD'); paymentModal.classList.remove('active'); cart = []; saveCart(); };
+    document.getElementById('gpayPay').onclick = () => { alert('📱 Pago con Google Pay procesado (demo)\nTotal: $' + cart.reduce((s,i)=>s+(i.precio*i.quantity),0) + ' USD'); paymentModal.classList.remove('active'); cart = []; saveCart(); };
+
+    const loginForm = document.getElementById('loginForm'), registerForm = document.getElementById('registerForm'), userProfileDiv = document.getElementById('userProfile');
+    function showUserLogin() { if (currentUser) { loginForm.style.display = 'none'; registerForm.style.display = 'none'; userProfileDiv.style.display = 'block'; document.getElementById('userModalTitle').textContent = '👤 Mi Perfil'; document.getElementById('displayName').textContent = currentUser.name; document.getElementById('displayEmail').textContent = currentUser.email; document.getElementById('displayPhone').textContent = currentUser.phone || 'No registrado'; document.getElementById('displayAddress').textContent = currentUser.address || 'No registrada'; } else { loginForm.style.display = 'block'; registerForm.style.display = 'none'; userProfileDiv.style.display = 'none'; document.getElementById('userModalTitle').textContent = '👤 Iniciar Sesión'; } }
+    document.getElementById('userBtn').onclick = () => { showUserLogin(); userModal.classList.add('active'); };
+    document.getElementById('showRegister').onclick = () => { loginForm.style.display = 'none'; registerForm.style.display = 'block'; document.getElementById('userModalTitle').textContent = '📝 Registrarse'; };
+    document.getElementById('showLogin').onclick = () => { loginForm.style.display = 'block'; registerForm.style.display = 'none'; document.getElementById('userModalTitle').textContent = '👤 Iniciar Sesión'; };
+    document.getElementById('loginSubmitBtn').onclick = () => { const email = document.getElementById('loginEmail').value.trim(); const password = document.getElementById('loginPassword').value; const user = users.find(u => u.email === email && u.password === password); if (user) { currentUser = user; saveCurrentUser(); showUserLogin(); userModal.classList.remove('active'); alert(`✅ Bienvenido ${user.name}`); } else alert('❌ Email o contraseña incorrectos'); };
+    document.getElementById('registerSubmitBtn').onclick = () => { const name = document.getElementById('regName').value.trim(); const email = document.getElementById('regEmail').value.trim(); const phone = document.getElementById('regPhone').value.trim(); const address = document.getElementById('regAddress').value.trim(); const password = document.getElementById('regPassword').value; const confirm = document.getElementById('regConfirmPassword').value; if (!name || !email || !password) { alert('⚠️ Complete los campos obligatorios'); return; } if (password !== confirm) { alert('❌ Las contraseñas no coinciden'); return; } if (users.find(u => u.email === email)) { alert('❌ El email ya está registrado'); return; } const newUser = { name, email, phone, address, password }; users.push(newUser); saveUsers(); currentUser = newUser; saveCurrentUser(); showUserLogin(); userModal.classList.remove('active'); alert(`✅ Registro exitoso. Bienvenido ${name}`); };
+    document.getElementById('logoutBtn').onclick = () => { currentUser = null; saveCurrentUser(); showUserLogin(); userModal.classList.remove('active'); alert('🔓 Sesión cerrada'); };
+
+    window.onclick = (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); if (e.target === paymentModal) paymentModal.classList.remove('active'); if (e.target === userModal) userModal.classList.remove('active'); };
+    const menuToggle = document.getElementById('menuToggle'), navLinksEl = document.getElementById('navLinks');
+    if (menuToggle) menuToggle.onclick = () => navLinksEl.classList.toggle('active');
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinksEl.classList.remove('active')));
+</script>
+</body>
+</html>

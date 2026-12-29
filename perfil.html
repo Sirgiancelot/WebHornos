@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | Hornos ILLAPA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=55">
+    <style>
+    .perfil-hero { background: linear-gradient(135deg, #1A3D5C 0%, #2E5A7C 100%) !important; padding: 3rem 0; text-align: center; color: white; }
+    .perfil-hero .container { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .perfil-avatar { width: 90px; height: 90px; background: #FFA500; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid white; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .perfil-hero h1 { font-size: 2rem; font-weight: 800; margin: 0; color: white; }
+    .perfil-hero p { font-size: 1rem; opacity: 0.9; margin: 0; color: white; }
+    .perfil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; max-width: 1280px; margin: 2rem auto; padding: 0 6px; }
+    .perfil-card { background: white !important; border-radius: 16px; border: 1px solid #e8e8e8; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .perfil-card-header { background: #1A3D5C !important; color: white; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .perfil-card-icon { font-size: 1.5rem; }
+    .perfil-card-header h3 { font-size: 1rem; font-weight: 700; margin: 0; color: white; }
+    .perfil-card-body { padding: 1.5rem; background: white !important; }
+    .perfil-field { margin-bottom: 1rem; }
+    .perfil-field label { display: block; font-size: 0.8rem; color: #888; font-weight: 600; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .perfil-field span { display: block; color: #1A3D5C; font-size: 0.95rem; }
+    .perfil-empty-state { text-align: center; padding: 1.5rem 0; }
+    .perfil-empty-state .empty-icon { font-size: 3rem; opacity: 0.5; display: block; margin-bottom: 1rem; }
+    .perfil-empty-state p { color: #888; margin-bottom: 1rem; }
+    .btn-editar-perfil { display: inline-block; width: 100%; padding: 0.75rem 1.5rem; background: #FFA500; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-align: center; }
+    .btn-cerrar-sesion-perfil { width: 100%; padding: 0.85rem; margin-top: 1.5rem; background: white; color: #dc3545; border: 2px solid #dc3545; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .btn-tienda { display: inline-block; padding: 0.75rem 1.5rem; background: #FFA500; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .perfil-setting { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0; }
+    .perfil-setting span { color: #1A3D5C; font-size: 0.95rem; }
+    .switch { position: relative; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #ccc; border-radius: 26px; transition: 0.3s; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+    input:checked + .slider { background: #FFA500; }
+    input:checked + .slider:before { transform: translateX(22px); }
+    </style>
+</head>
+<body class="perfil-page" style="background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%) !important;">
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2C12 2 9 6 9 10C9 12.5 10.5 14 12 14C13.5 14 15 12.5 15 10C15 6 12 2 12 2Z" fill="#F47B20"/>
+                    <path d="M12 14C9.5 14 7 16 7 19C7 21 9 22 12 22C15 22 17 21 17 19C17 16 14.5 14 12 14Z" fill="#F47B20"/>
+                    <rect x="10" y="17" width="4" height="2" fill="#1A3D5C"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-hornos">HORNOS</span>
+                    <span class="logo-illapa">ILLAPA</span>
+                </div>
+            </a>
+            <button class="menu-btn" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="caracteristicas.html">Características</a></li>
+                <li><a href="hornos.html">Encuentra tu Horno</a></li>
+                <li><a href="soporte.html">Soporte</a></li>
+                <li><a href="acerca.html">Acerca de</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="nav-icons">
+                    <a href="carrito.html" class="icon-btn" aria-label="Carrito">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M6 19L20 19L22 7L2 7L4 19L6 19Z" stroke="white" fill="none"/>
+                            <circle cx="9" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <circle cx="15" cy="21" r="1.5" stroke="white" fill="white"/>
+                            <path d="M6 7L6 5C6 2.5 7.5 2 9 2H15C16.5 2 18 2.5 18 5L18 7" stroke="white" fill="none"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="perfil.html" class="icon-btn active" aria-label="Usuario">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/>
+                            <circle cx="12" cy="7" r="4" stroke="white" fill="none"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="perfil-content">
+    <div class="perfil-hero">
+        <div class="container">
+            <div class="perfil-avatar">👤</div>
+            <h1>Mi Cuenta</h1>
+            <p>Bienvenido a tu cuenta Hornos ILLAPA</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="perfil-grid">
+            <!-- Datos Personales -->
+            <div class="perfil-card">
+                <div class="perfil-card-header">
+                    <span class="perfil-card-icon">👤</span>
+                    <h3>Datos Personales</h3>
+                </div>
+                <div class="perfil-card-body">
+                    <div class="perfil-field">
+                        <label>Nombre</label>
+                        <span>Usuario ILLAPA</span>
+                    </div>
+                    <div class="perfil-field">
+                        <label>Correo</label>
+                        <span>usuario@email.com</span>
+                    </div>
+                    <div class="perfil-field">
+                        <label>Teléfono</label>
+                        <span>+51 999 999 999</span>
+                    </div>
+                    <button class="btn-editar-perfil">Editar</button>
+                </div>
+            </div>
+
+            <!-- Mis Pedidos -->
+            <div class="perfil-card">
+                <div class="perfil-card-header">
+                    <span class="perfil-card-icon">📦</span>
+                    <h3>Mis Pedidos</h3>
+                </div>
+                <div class="perfil-card-body" id="pedidosContainer">
+                    <div class="perfil-empty-state" id="pedidosEmpty">
+                        <span class="empty-icon">📦</span>
+                        <p>No tienes pedidos aún</p>
+                        <a href="hornos.html" class="btn-tienda">Ver Productos</a>
+                    </div>
+                    <div id="pedidosList"></div>
+                </div>
+            </div>
+
+            <!-- Favoritos -->
+            <div class="perfil-card">
+                <div class="perfil-card-header">
+                    <span class="perfil-card-icon">❤️</span>
+                    <h3>Favoritos</h3>
+                </div>
+                <div class="perfil-card-body">
+                    <div class="perfil-empty-state">
+                        <span class="empty-icon">❤️</span>
+                        <p>Sin favoritos guardados</p>
+                        <a href="hornos.html" class="btn-tienda">Explorar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mi Dirección -->
+            <div class="perfil-card">
+                <div class="perfil-card-header">
+                    <span class="perfil-card-icon">📍</span>
+                    <h3>Mi Dirección</h3>
+                </div>
+                <div class="perfil-card-body">
+                    <div class="perfil-field">
+                        <label>Dirección principal</label>
+                        <span>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian, Cusco</span>
+                    </div>
+                    <button class="btn-editar-perfil">Cambiar</button>
+                </div>
+            </div>
+
+            <!-- Configuración -->
+            <div class="perfil-card">
+                <div class="perfil-card-header">
+                    <span class="perfil-card-icon">⚙️</span>
+                    <h3>Configuración</h3>
+                </div>
+                <div class="perfil-card-body">
+                    <div class="perfil-setting">
+                        <span>Notificaciones</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="perfil-setting">
+                        <span>Newsletter</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <button class="btn-cerrar-sesion-perfil">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="section-7-wrapper">
+    <div class="top-white-bar">
+        <div class="top-flex-container">
+            <div class="email-col">
+                <div class="email-big"><a href="mailto:info@hornosillapa.com">✉️ info@hornosillapa.com</a></div>
+            </div>
+            <div class="trust-center-block">
+                <div class="trust-rounded-top"><h2>CONFÍA EN TU HORNO</h2></div>
+            </div>
+            <div class="phone-col">
+                <div class="phone-big"><a href="tel:+51929847163">📞 +51 929847163</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="dark-footer-main">
+        <div class="footer-three-columns">
+            <div class="footer-col"><h4>Contacto</h4><ul class="footer-links"><li><a href="contacto.html">Ventas por correo electrónico</a></li><li><a href="soporte.html">Soporte por correo electrónico</a></li><li><a href="#">Catálogos</a></li><li><a href="#">Conviértete en distribuidor</a></li><li><a href="#">Empleos</a></li></ul></div>
+            <div class="footer-col"><h4>Recursos</h4><ul class="footer-links"><li><a href="soporte.html">Base de conocimientos</a></li><li><a href="#">Videoteca</a></li><li><a href="#">Biblioteca PDF</a></li><li><a href="#">Enlaces útiles</a></li><li><a href="#">Garantías</a></li></ul></div>
+            <div class="footer-col"><h4>Oficina</h4><address class="address-dark"><p>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian<br>Cusco, Perú</p><p><strong>Teléfono:</strong> +51 929847163<br><a href="mailto:info@hornosillapa.com">info@hornosillapa.com</a></p></address></div>
+        </div>
+        <div class="social-row">
+            <div class="social-icons-large">
+                <a href="https://facebook.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M22 12.06C22 6.504 17.522 2 12 2S2 6.504 2 12.06c0 5.022 3.656 9.185 8.438 9.94v-7.04H7.898v-2.9h2.54V9.856c0-2.51 1.492-3.91 3.777-3.91 1.094 0 2.24.2 2.24.2v2.46h-1.262c-1.242 0-1.63.772-1.63 1.566v1.888h2.775l-.446 2.9h-2.33V22C18.344 21.245 22 17.082 22 12.06Z"/></svg></a>
+                <a href="https://instagram.com/hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></a>
+                <a href="https://youtube.com/@hornosillapa"><svg class="social-icon-svg-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.016 3.016 0 0 0 .502 6.186C0 8.066 0 12 0 12s0 3.934.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.016 3.016 0 0 0 2.122-2.136C24 15.934 24 12 24 12s0-3.934-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            </div>
+        </div>
+        <div class="footer-legal-final"><div class="legal-copyright"><span>© 2026 Hornos ILLAPA</span></div><div>🔥 Confianza & precisión</div></div>
+    </div>
+</div>
+
+<a href="https://wa.me/51929847163?text=Hola%21%20Quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20hornos%20ILLAPA" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <img src="assets/images/whatsapp.svg" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: contain;">
+</a>
+<div class="whatsapp-tooltip">¡Escríbenos por WhatsApp!</div>
+
+<script>
+    function cargarPedidos() {
+        const orders = JSON.parse(localStorage.getItem('illapa_orders')) || [];
+        const container = document.getElementById('pedidosList');
+        const emptyState = document.getElementById('pedidosEmpty');
+        
+        if (orders.length === 0) {
+            emptyState.style.display = 'block';
+            container.innerHTML = '';
+            return;
+        }
+        
+        emptyState.style.display = 'none';
+        
+        container.innerHTML = orders.map(order => {
+            const estadoColor = order.estado === 'Completado' ? '#28A745' : 
+                               order.estado === 'Pendiente' ? '#FFA500' : '#DC3545';
+            const envioColor = order.estadoEnvio === 'Entregado' ? '#28A745' : 
+                              order.estadoEnvio === 'Enviado' ? '#0070BA' : '#6c757d';
+            
+            return `
+                <div style="border:1px solid #e8e8e8; border-radius:8px; padding:1rem; margin-bottom:1rem; background:#fafafa;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <strong style="color:#1A3D5C;">${order.id}</strong>
+                        <span style="font-size:0.8rem; color:#888;">${order.fecha}</span>
+                    </div>
+                    <div style="margin-bottom:0.5rem;">
+                        ${order.productos.map(p => `<div style="display:flex; justify-content:space-between; font-size:0.9rem;"><span>${p.nombre} x${p.cantidad}</span><span>$${p.precio * p.cantidad}</span></div>`).join('')}
+                    </div>
+                    <div style="border-top:1px solid #eee; padding-top:0.5rem; margin-top:0.5rem; display:flex; justify-content:space-between; align-items:center;">
+                        <strong>Total: $${order.total.toFixed(2)} USD</strong>
+                        <span style="padding:0.25rem 0.5rem; background:${estadoColor}; color:white; border-radius:4px; font-size:0.75rem; font-weight:600;">${order.estado}</span>
+                    </div>
+                    <div style="margin-top:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+                        <span style="font-size:0.85rem; color:#555;">Envío:</span>
+                        <span style="padding:0.25rem 0.5rem; background:${envioColor}; color:white; border-radius:4px; font-size:0.75rem; font-weight:600;">${order.estadoEnvio}</span>
+                    </div>
+                    <div style="margin-top:0.5rem; font-size:0.8rem; color:#666;">
+                        <strong>Método de pago:</strong> ${order.metodoPago === 'tarjeta' ? 'Tarjeta' : order.metodoPago === 'paypal' ? 'PayPal' : 'Transferencia'}
+                    </div>
+                    <div style="margin-top:0.25rem; font-size:0.8rem; color:#666;">
+                        <strong>Dirección:</strong> ${order.direccion}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    cargarPedidos();
+</script>
+
+</body>
+</html>

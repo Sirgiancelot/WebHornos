@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termopar tipo K | Hornos ILLAPA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=60">
+    <style>
+        body { background: linear-gradient(135deg, #1A3D5C 0%, #0d2137 50%, #1A3D5C 100%) !important; min-height: 100vh; }
+        .product-detail { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+        .product-grid-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .product-image-section { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 1rem; box-shadow: 0 8px 32px rgba(0,0,0,0.3); border: 2px solid rgba(255,165,0,0.3); }
+        .product-main-image { width: 100%; max-height: 350px; object-fit: contain; border-radius: 12px; cursor: pointer; transition: transform 0.3s; background: white; user-select: none; -webkit-user-drag: none; }
+        .product-thumbnails { display: flex; gap: 0.5rem; margin-top: 0.5rem; justify-content: center; }
+        .product-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.6; transition: all 0.2s; border: 2px solid transparent; background: white; user-select: none; -webkit-user-drag: none; }
+        .product-info-detail h1 { font-size: 2.5rem; color: #FFA500; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .product-price-detail { font-size: 2rem; color: #FFA500; font-weight: 700; margin-bottom: 1.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .product-description-detail { color: #c0d0e0; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; }
+        .product-specs { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid rgba(255,165,0,0.3); }
+        .product-specs h3 { color: #FFA500; margin-bottom: 1rem; font-size: 1.2rem; }
+        .spec-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .spec-row:last-child { border-bottom: none; }
+        .spec-label { color: #a0b0c0; }
+        .spec-value { color: #FFA500; font-weight: 600; }
+        .product-benefits { margin-bottom: 2rem; }
+        .product-benefits h3 { color: #FFA500; margin-bottom: 1rem; font-size: 1.2rem; }
+        .benefit-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; color: #c0d0e0; }
+        .benefit-item::before { content: "✓"; color: #FFA500; font-weight: bold; }
+        .quantity-selector { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .quantity-selector label { color: #c0d0e0; font-weight: 500; }
+        .qty-input { width: 80px; padding: 0.75rem; border: 1px solid #FFA500; border-radius: 8px; background: rgba(26,61,92,0.8); color: #FFA500; font-size: 1rem; text-align: center; }
+        .btn-add-cart-detail { width: 100%; padding: 1rem 2rem; background: linear-gradient(135deg, #FFA500 0%, #e69500 100%); color: #1A3D5C; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-bottom: 1rem; box-shadow: 0 4px 15px rgba(255,165,0,0.3); }
+        .btn-add-cart-detail:hover { background: linear-gradient(135deg, #1A3D5C 0%, #0d2137 100%); color: #FFA500; transform: translateY(-2px); }
+        .back-link { display: inline-block; margin-bottom: 2rem; color: #c0c0c0; text-decoration: none; font-weight: 500; }
+        .back-link:hover { text-decoration: underline; color: #ffffff; }
+        .envios-badge { text-align: center; padding: 0.75rem; background: rgba(255,255,255,0.1); border-radius: 8px; color: #FFA500; font-weight: 600; border: 1px solid rgba(255,165,0,0.3); }
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
+        @media (max-width: 768px) { .product-grid-detail { grid-template-columns: 1fr; } .product-main-image { max-height: 300px; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 9 6 9 10C9 12.5 10.5 14 12 14C13.5 14 15 12.5 15 10C15 6 12 2 12 2Z" fill="#F47B20"/><path d="M12 14C9.5 14 7 16 7 19C7 21 9 22 12 22C15 22 17 21 17 19C17 16 14.5 14 12 14Z" fill="#F47B20"/><rect x="10" y="17" width="4" height="2" fill="#1A3D5C"/></svg>
+                <div class="logo-text"><span class="logo-hornos">HORNOS</span><span class="logo-illapa">ILLAPA</span></div>
+            </a>
+            <button class="menu-btn" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="caracteristicas.html">Características</a></li>
+                <li><a href="hornos.html">Encuentra tu Horno</a></li>
+                <li><a href="soporte.html">Soporte</a></li>
+                <li><a href="acerca.html">Acerca de</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="nav-icons">
+                    <a href="carrito.html" class="icon-btn" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M6 19L20 19L22 7L2 7L4 19L6 19Z" stroke="white" fill="none"/><circle cx="9" cy="21" r="1.5" stroke="white" fill="white"/><circle cx="15" cy="21" r="1.5" stroke="white" fill="white"/><path d="M6 7L6 5C6 2.5 7.5 2 9 2H15C16.5 2 18 2.5 18 5L18 7" stroke="white" fill="none"/></svg><span class="cart-count" id="cartCount">0</span></a>
+                    <a href="perfil.html" class="icon-btn" aria-label="Usuario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" fill="none"/><circle cx="12" cy="7" r="4" stroke="white" fill="none"/></svg></a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="product-detail">
+    <a href="hornos.html" class="back-link">← Volver a productos</a>
+    
+<div class="product-grid-detail">
+        <div class="product-image-section">
+            <img src="assets/images/gears-1236578_1280.jpg" alt="Repuesto Horno" class="product-main-image" onclick="openLightbox(this.src)" oncontextmenu="return false" draggable="false">
+            <div class="product-thumbnails">
+                <img src="assets/images/gears-1236578_1280.jpg" class="product-thumb active" onclick="changeImage(this.src)" oncontextmenu="return false" draggable="false">
+                <img src="assets/images/metallurgy-2932945_1280.jpg" class="product-thumb" onclick="changeImage(this.src)" oncontextmenu="return false" draggable="false">
+                <img src="assets/images/metallurgy-2932947_1280.jpg" class="product-thumb" onclick="changeImage(this.src)" oncontextmenu="return false" draggable="false">
+            </div>
+        </div>
+        <div class="product-info-detail">
+            <h1>Termopar tipo K</h1>
+            <div class="product-price-detail">$45 USD</div>
+            <p class="product-description-detail">
+                El Termopar tipo K de alta precisión es el sensor esencial para medir temperaturas exactas en tu horno. Diseñado para soportar temperaturas extremas y proporcionar lecturas precisas y estables.
+            </p>
+            
+            <div class="product-specs">
+                <h3>Especificaciones Técnicas</h3>
+                <div class="spec-row"><span class="spec-label">Tipo</span><span class="spec-value">K (Cromo-Alumel)</span></div>
+                <div class="spec-row"><span class="spec-label">Rango</span><span class="spec-value">-200°C a 1350°C</span></div>
+                <div class="spec-row"><span class="spec-label">Precisión</span><span class="spec-value">±1.5°C</span></div>
+                <div class="spec-row"><span class="spec-label">Longitud</span><span class="spec-value">1.5 metros</span></div>
+                <div class="spec-row"><span class="spec-label">Diámetro</span><span class="spec-value">3.2 mm</span></div>
+                <div class="spec-row"><span class="spec-label">Material vaina</span><span class="spec-value">Acero inoxidable</span></div>
+                <div class="spec-row"><span class="spec-label">Compatible</span><span class="spec-value">Controladores Génesis y Digital</span></div>
+            </div>
+            
+            <div class="product-benefits">
+                <h3>Beneficios</h3>
+                <div class="benefit-item">Alta precisión en lecturas</div>
+                <div class="benefit-item">Resistente a corrosión</div>
+                <div class="benefit-item">Respuesta rápida</div>
+                <div class="benefit-item">Fácil instalación</div>
+                <div class="benefit-item">Durabilidad excepcional</div>
+            </div>
+            
+            <div class="quantity-selector">
+                <label>Cantidad:</label>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="10">
+            </div>
+            
+            <button class="btn-add-cart-detail" onclick="addToCartProduct(9, 'Termopar tipo K', 45)">Añadir al carrito</button>
+            <div class="envios-badge">🚚 Envíos a todo el Perú</div>
+        </div>
+    </div>
+</main>
+
+<a href="https://wa.me/51929847163?text=Hola%21%20Quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20hornos%20ILLAPA" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <img src="assets/images/whatsapp.svg" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: contain;">
+</a>
+<div class="whatsapp-tooltip">¡Escríbenos por WhatsApp!</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+    function changeImage(src) {
+        document.querySelector('.product-main-image').src = src;
+        document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        openLightbox(src);
+    }
+    function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+</script>
+
+<div class="section-7-wrapper">
+    <div class="top-white-bar">
+        <div class="top-flex-container">
+            <div class="email-col"><div class="email-big"><a href="mailto:info@hornosillapa.com">✉️ info@hornosillapa.com</a></div></div>
+            <div class="trust-center-block"><div class="trust-rounded-top"><h2>CONFÍA EN TU HORNO</h2></div></div>
+            <div class="phone-col"><div class="phone-big"><a href="tel:+51929847163">📞 +51 929847163</a></div></div>
+        </div>
+    </div>
+    <div class="dark-footer-main">
+        <div class="footer-three-columns">
+            <div class="footer-col"><h4>Contacto</h4><ul class="footer-links"><li><a href="contacto.html">Ventas por correo electrónico</a></li><li><a href="soporte.html">Soporte por correo electrónico</a></li><li><a href="#">Catálogos</a></li><li><a href="#">Conviértete en distribuidor</a></li></ul></div>
+            <div class="footer-col"><h4>Recursos</h4><ul class="footer-links"><li><a href="soporte.html">Base de conocimientos</a></li><li><a href="#">Videoteca</a></li><li><a href="#">Biblioteca PDF</a></li></ul></div>
+            <div class="footer-col"><h4>Oficina</h4><address class="address-dark"><p>Asoc. Uvima 5, Calle Santa Rosa de Lima #344, San Sebastian<br>Cusco, Perú</p><p><strong>Teléfono:</strong> +51 929847163<br><a href="mailto:info@hornosillapa.com">info@hornosillapa.com</a></p></address></div>
+        </div>
+        <div class="footer-legal-final"><div class="legal-copyright"><span>© 2026 Hornos ILLAPA</span></div><div>🔥 Confianza & precisión</div></div>
+    </div>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('illapa_cart')) || [];
+    function saveCart() { localStorage.setItem('illapa_cart', JSON.stringify(cart)); updateCartCount(); }
+    function updateCartCount() { document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0); }
+    function addToCartProduct(id, nombre, precio) { const qty = parseInt(document.getElementById('qtyInput').value) || 1; const existing = cart.find(i => i.id === id); if (existing) existing.quantity += qty; else cart.push({ id, nombre, precio, quantity: qty }); saveCart(); alert('✅ ' + nombre + ' agregado al carrito'); }
+    document.getElementById('menuToggle')?.addEventListener('click', () => document.getElementById('navLinks')?.classList.toggle('active'));
+    updateCartCount();
+</script>
+<div style="text-align:center; padding: 1.5rem; background: rgba(255,255,255,0.05); border-top: 1px solid rgba(255,165,0,0.2);">
+    <p style="color: #FFA500; margin-bottom: 1rem; font-weight: 600;">Síguenos en redes sociales</p>
+    <div style="display: flex; justify-content: center; gap: 1.5rem;">
+        <a href="https://facebook.com/hornosillapa" target="_blank" style="color: #c0d0e0; text-decoration: none;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M22 12.06C22 6.504 17.522 2 12 2S2 6.504 2 12.06c0 5.022 3.656 9.185 8.438 9.94v-7.04H7.898v-2.9h2.54V9.856c0-2.51 1.492-3.91 3.777-3.91 1.094 0 2.24.2 2.24.2v2.46h-1.262c-1.242 0-1.63.772-1.63 1.566v1.888h2.775l-.446 2.9h-2.33V22C18.344 21.245 22 17.082 22 12.06Z"/></svg>
+        </a>
+        <a href="https://instagram.com/hornosillapa" target="_blank" style="color: #c0d0e0; text-decoration: none;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.977.977 1.248 2.244 1.31 3.61.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.31 3.608-.977.977-2.242 1.248-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.31-.977-.977-1.248-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.333-2.633 1.31-3.608.977-.977 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.574.583 2.277 1.88.98 3.177.554 4.8.468 6.657.41 7.937.396 8.346.396 11.6c0 3.254.014 3.663.072 4.943.086 1.857.512 3.48 1.809 4.777 1.297 1.297 2.92 1.723 4.777 1.809 1.28.058 1.689.072 4.943.072 3.254 0 3.663-.014 4.943-.072 1.857-.086 3.48-.512 4.777-1.809 1.297-1.297 1.723-2.92 1.809-4.777.058-1.28.072-1.689.072-4.943 0-3.254-.014-3.663-.072-4.943-.086-1.857-.512-3.48-1.809-4.777-1.297-1.297-2.92-1.723-4.777-1.809C15.663.014 15.254 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg>
+        </a>
+        <a href="https://youtube.com/@hornosillapa" target="_blank" style="color: #c0d0e0; text-decoration: none;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.016 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+    </div>
+</div>
+</body>
+</html>
